@@ -9,30 +9,32 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Set up Go
-      uses: actions/setup-go@v5
-      with:
-        go-version: '1.22' # Matches your project dependencies
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
 
-    - name: Install Dependencies
-      run: go mod download
+      - name: Install Dependencies
+        run: go mod download
 
-    - name: Build Application
-      run: go build -v ./...
-validate-kubernetes:
-  runs-on: ubuntu-latest
+      - name: Build Application
+        run: go build -v ./...
 
-  steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+  validate-kubernetes:
+    runs-on: ubuntu-latest
 
-    - name: Install kubectl
-      uses: azure/setup-kubectl@v4
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Validate Kubernetes YAML
-      run: |
-        kubectl apply --dry-run=client --validate=false -f k8s/
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Validate Kubernetes YAML
+        run: |
+          kubectl apply --dry-run=client --validate=false -f k8s/
