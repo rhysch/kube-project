@@ -25,13 +25,17 @@ jobs:
       run: go build -v ./...
 
   validate-kubernetes:
-    runs-on: ubuntu-latest
-    steps:
+  runs-on: ubuntu-latest
+
+  steps:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Validate Kubernetes Manifests
-      uses: kube-linter/kube-linter-action@v0.6.0
-      with:
-        directory: k8s
+    - name: Install kube-linter
+      run: |
+        curl -sSL https://github.com/stackrox/kube-linter/releases/latest/download/kube-linter-linux.tar.gz \
+        | tar -xz
+        sudo mv kube-linter /usr/local/bin/
 
+    - name: Validate Kubernetes manifests
+      run: kube-linter lint k8s/
